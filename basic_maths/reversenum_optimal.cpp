@@ -1,16 +1,24 @@
 #include<iostream>
 using namespace std;
-class solution{
-    public:
-    int reversenum(int n){
-        int lastdigit;
-        int revnum = 0;
-        while(n>0){
-            lastdigit = n%10;
-            revnum = (revnum*10) + lastdigit;
-            n = n/10;
+class Solution {
+public:
+    int reverse(int x) {
+        int result = 0;
+        while(x!=0){
+            int num = x%10;
+            //overflow conditions
+            //range of 32 bit signed int is
+            //-2,147,483,648 to 2,147,483,647 
+            if(result > INT_MAX / 10 || (result == INT_MAX / 10) && num>7){
+                return 0;
+            }
+            if(result < INT_MIN / 10 || (result == INT_MIN / 10) && num<-8){
+                return 0;
+            }
+            result = result*10 + num;
+            x = x/10;
         }
-        return revnum;
+        return result;
     }
 };
 int main()
