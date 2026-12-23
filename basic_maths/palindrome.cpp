@@ -8,6 +8,12 @@ class solution{
         int dupn = n;
         while(n>0){
             lastdigit = n%10;
+	    if(revnum > INT_MAX / 10 || (revnum == INT_MAX / 10) && lastdigit>7){
+                return 0;
+            }
+            if(revnum < INT_MIN / 10 || (revnum == INT_MIN / 10) && lastdigit<-8){
+                return 0;
+            }
             revnum = revnum*10 + lastdigit;
             n = n/10; //shave of the last digit;
         }
